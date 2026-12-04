@@ -43,12 +43,11 @@ docker-php-ext-install -j "$(nproc)" \
   intl \
   mysqli \
   zip \
-  $(test "${PHP_VERSION:0:3}" != "8.5" && echo 'opcache') \
   soap \
   pdo \
   pdo_mysql \
   ; \
-  pecl install imagick-3.8.0; \
+  pecl install imagick-3.8.1; \
   docker-php-ext-enable imagick; \
   rm -r /tmp/pear
 
@@ -217,7 +216,7 @@ RUN set -ex; \
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 {{ ) else "" end -}}
 
-{{ if env.variant != "cli" and env.sury == "" then ( -}}
+{{ if env.variant != "cli" and env.sury == "" and env.phpVersion != "8.5" then ( -}}
 RUN set -eux; \
   docker-php-ext-enable opcache;
 {{ ) else "" end -}}

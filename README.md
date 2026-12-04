@@ -15,6 +15,7 @@ Optimized PHP Docker images with Apache Event MPM and PHP-FPM for high-performan
 
 | PHP Version | Tag |
 |-------------|-----|
+| PHP 8.5 | `inrage/docker-php:8.5` |
 | PHP 8.4 | `inrage/docker-php:8.4` |
 | PHP 8.3 | `inrage/docker-php:8.3` |
 | PHP 8.2 | `inrage/docker-php:8.2` |

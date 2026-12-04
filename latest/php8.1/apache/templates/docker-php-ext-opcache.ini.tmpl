@@ -1,5 +1,5 @@
 [opcache]
-zend_extension = opcache.so
+{{ if lt (getenv "PHP_VERSION") "8.5" }}zend_extension = opcache.so{{ end }}
 opcache.enable = {{ getenv "PHP_OPCACHE_ENABLE" "1" }}
 opcache.validate_timestamps = {{ getenv "PHP_OPCACHE_VALIDATE_TIMESTAMPS" "0" }}
 opcache.revalidate_freq = {{ getenv "PHP_OPCACHE_REVALIDATE_FREQ" "30" }}

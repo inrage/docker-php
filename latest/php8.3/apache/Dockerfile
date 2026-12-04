@@ -36,12 +36,11 @@ RUN set -ex; \
   intl \
   mysqli \
   zip \
-  $(test "${PHP_VERSION:0:3}" != "8.5" && echo 'opcache') \
   soap \
   pdo \
   pdo_mysql \
   ; \
-  pecl install imagick-3.8.0; \
+  pecl install imagick-3.8.1; \
   docker-php-ext-enable imagick; \
   rm -r /tmp/pear
 
